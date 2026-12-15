@@ -1,0 +1,46 @@
+name: test
+
+# Install and test every formula from this commit, on macOS and Linux.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Homebrew on PATH (Linux runners have it, unlinked)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Tap this commit
+        env:
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          brew tap loafoe/tap "$REPO"
+          git -C "$(brew --repo loafoe/tap)" fetch --quiet origin "$SHA"
+          git -C "$(brew --repo loafoe/tap)" checkout --quiet --detach "$SHA"
+
+      # Install first, by full name, exactly as a user would: on a fresh Homebrew that is what
+      # trusts the formula (brew refuses to load formulae from an untrusted tap, audit included).
+      - name: Install, test, audit
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in "$(brew --repo loafoe/tap)"/Formula/*.rb; do
+            name=loafoe/tap/$(basename "$f" .rb)
+            brew install --formula "$name"
+            brew test "$name"
+            brew audit --strict --online --formula "$name"
+          done
