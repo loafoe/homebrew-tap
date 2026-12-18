@@ -11,23 +11,23 @@ class Fleetctl < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.5/fleetctl_v0.90.5_darwin_arm64.tar.gz"
-      sha256 "a53531d07171eb16d0f5f469fddff562eb001f2a05bb696c7bccaaf94453a573"
+      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.10/fleetctl_v0.90.10_darwin_arm64.tar.gz"
+      sha256 "6d30882883f40fb7cfa91bd33054679712b07f2aa8afb8f1f58424599c5dede9"
     end
     on_intel do
-      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.5/fleetctl_v0.90.5_darwin_amd64.tar.gz"
-      sha256 "01e23b4d920d02034ddd1bfd50b45010d70cbbd54ae26758f7566d8f1af46930"
+      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.10/fleetctl_v0.90.10_darwin_amd64.tar.gz"
+      sha256 "156c99e9e9e22c590442cbbf67bdfe83b92ca91423f40753849e3a148e4e3ee7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.5/fleetctl_v0.90.5_linux_arm64.tar.gz"
-      sha256 "3beb4007e43258bdb728ef2263b4fd391b0671fe9df0a76cd65f7342461a3e62"
+      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.10/fleetctl_v0.90.10_linux_arm64.tar.gz"
+      sha256 "f60df4aa02913513def225e34e0c6ac3ee6daaa4142a0eeeccc12744fac27ddb"
     end
     on_intel do
-      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.5/fleetctl_v0.90.5_linux_amd64.tar.gz"
-      sha256 "aa0f60f34f9be65c664e1359e035534636116415cb17e5d336916827753b1e81"
+      url "https://github.com/loafoe/fleetctl/releases/download/v0.90.10/fleetctl_v0.90.10_linux_amd64.tar.gz"
+      sha256 "be5be9582d660ec136f8c5f6d0233f181892ea22da8065502f17ecdbb05eb5ef"
     end
   end
 
